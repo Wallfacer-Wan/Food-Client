@@ -2,6 +2,8 @@ package com.wzr.food.ui.activity;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.View;
+import android.widget.Button;
 
 import androidx.fragment.app.Fragment;
 import androidx.viewpager2.widget.ViewPager2;
@@ -21,6 +23,8 @@ public class GuideActivity extends BaseActivity {
     private ViewPager2 viewPager;
     private List<Fragment> fragments;
     private int lastPageIndex;
+
+    private Button next;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -47,15 +51,17 @@ public class GuideActivity extends BaseActivity {
             finish(); // 跳过进入登录界面
         });
 
-        findViewById(R.id.btn_next).setOnClickListener(view -> {
-            if (viewPager.getCurrentItem() != lastPageIndex) {
-                // 滑动到下一张图
-                viewPager.setCurrentItem(viewPager.getCurrentItem() + 1, true);
-            } else {
-                // 最后一张图，进入登录界面
-                startActivity(new Intent(this, LoginActivity.class));
-                finish();
-            }
+        next = findViewById(R.id.btn_next);
+
+        if (viewPager.getCurrentItem() != lastPageIndex) {
+            next.setVisibility(View.INVISIBLE);
+        }else {
+            next.setVisibility(View.VISIBLE);
+        }
+        next.setOnClickListener(view -> {
+            // 最后一张图，进入登录界面
+            startActivity(new Intent(this, LoginActivity.class));
+            finish();
         });
     }
 

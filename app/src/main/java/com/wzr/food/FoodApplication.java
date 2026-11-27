@@ -18,6 +18,7 @@ public class FoodApplication extends Application {
     }
 
     public static Context getContext() {
+
         return instance.getApplicationContext();
     }
 }

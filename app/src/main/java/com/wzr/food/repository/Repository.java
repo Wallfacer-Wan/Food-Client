@@ -66,6 +66,7 @@ public class Repository {
     public static CreateArticleService getCreateArticleServive() {
         return Request.createArticleService;
     }
+
     public static PhotoService getPhotoService() {
         return Request.photoService;
     }
@@ -117,27 +118,35 @@ public class Repository {
     public static ActionService getActionService() {
         return Request.actionService;
     }
+
     public static ActionStatusService getActionStatusService() {
         return Request.actionStatusService;
     }
+
     public static PostActionListService postActionListService() {
         return Request.postActionListService;
     }
+
     public static UserActionListService userActionListService() {
         return Request.userActionListService;
     }
+
     public static UserAction2ListService userAction2ListService() {
         return Request.userAction2ListService;
     }
+
     public static ProfileService profileService() {
         return Request.profileService;
     }
+
     public static MyCommentService myCommentService() {
         return Request.myCommentService;
     }
+
     public static RecommendService recommendService() {
         return Request.recommendService;
     }
+
     public static RankService rankService() {
         return Request.rankService;
     }

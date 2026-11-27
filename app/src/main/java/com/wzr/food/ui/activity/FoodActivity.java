@@ -348,7 +348,8 @@ public class FoodActivity extends BaseActivity {
                     ivshare.setImageResource(isActioned ? R.drawable.ic_share_66_red : R.drawable.ic_share_66);
                     if (isActioned) {
                         // 微信api分享或原生分享的代码
-                        share(FoodActivity.this, content, image, title);
+                        share(story);
+//                        share(FoodActivity.this, content, image, title);
                         Toast.makeText(FoodActivity.this, "转发成功", Toast.LENGTH_SHORT).show();
                     } else {
                         Toast.makeText(FoodActivity.this, "取消转发", Toast.LENGTH_SHORT).show();
